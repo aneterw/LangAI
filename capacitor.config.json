@@ -1,0 +1,10 @@
+{
+  "appId": "com.example.langai",
+  "appName": "LangAI",
+  "webDir": "www",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}
