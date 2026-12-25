@@ -69,7 +69,7 @@ gradlew.bat assembleRelease      # Windows
 # 或產出 AAB：./gradlew bundleRelease
 ```
 
-> **注意**：本專案的 Release 簽名目前使用 debug 簽章（見 `android/app/build.gradle` 之 `signingConfig signingConfigs.debug`）。正式上架 Play Store 前請設定自己的 Release 簽名。
+> **簽名設定**：Release 簽章從 `android/keystore.properties` 讀取（`storeFile`／`storePassword`／`keyAlias`／`keyPassword`），該檔與 keystore（`android/release-keystore.jks`）已加入 `.gitignore`，**不隨倉庫散布**。若不存在該設定檔，自動回退至 debug 簽章。要上架 Play Store，請以正式 keystore 建立自己的 `android/keystore.properties` 與 `release-keystore.jks` 後重建。
 
 ### 使用方式
 
@@ -162,7 +162,7 @@ gradlew.bat assembleRelease      # Windows
 # Or build an AAB: ./gradlew bundleRelease
 ```
 
-> **Note:** The current Release build signs with the debug keystore (see `signingConfig signingConfigs.debug` in `android/app/build.gradle`). Set up your own release keystore before publishing to the Play Store.
+> **Note:** The release build signs from `android/keystore.properties` (`storeFile` / `storePassword` / `keyAlias` / `keyPassword`). That file and the keystore (`android/release-keystore.jks`) are gitignored and are **not distributed with the repo**. When the properties file is absent, the build falls back to the debug keystore. To publish to the Play Store, create your own release keystore and `android/keystore.properties`, then rebuild.
 
 ### Usage
 

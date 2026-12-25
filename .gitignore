@@ -10,6 +10,11 @@ android/capacitor-cordova-android-plugins/build/
 # Local machine-specific config (contains SDK path)
 android/local.properties
 
+# Release signing (keystore + passwords) — never commit credentials
+android/keystore.properties
+android/*.jks
+android/*.keystore
+
 # IDE / editor
 .idea/
 .vscode/
